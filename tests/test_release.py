@@ -18,7 +18,7 @@ import pandas as pd
 import nibabel as nib
 from evaluate_brats2024_official_metrics import evaluate_case_subprocess, vendor_commit, REGIONS
 from prepare_publication_data import index_development
-from verify_release import read_csv, validate_protocol, verify_protocol, verify_statistics
+from verify_release import read_csv, validate_protocol, verify_assignment_csv, verify_protocol, verify_statistics
 from run_grouped import commands
 from render_report import format_estimate
 from research.grouped_delta_roi_v1.build_datasets import convert_npz_case
@@ -55,6 +55,14 @@ class ReleaseTests(unittest.TestCase):
         splits = json.loads((folder / "splits_final.json").read_text())
         with self.assertRaisesRegex(ValueError, "Duplicate scan"):
             validate_protocol(splits, dev + dev[:1], held)
+
+    def test_holdout_must_not_have_a_fold_in_published_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "splits.csv"
+            path.write_text("scan_id,subject_id,fold,cohort\ns1,p1,0,development\ns2,p2,0,holdout\n")
+            with self.assertRaisesRegex(ValueError, "Split table assignments differ"):
+                verify_assignment_csv(path, [{"val": ["s1"]}], [{"case_id": "s1", "subject_id": "p1"}],
+                                      [{"case_id": "s2", "subject_id": "p2"}])
 
     def test_upstream_commit_is_not_export_repository_commit(self):
         self.assertEqual(vendor_commit(ROOT / "research/vendor/BraTS-2024-Metrics"), "f1131e340e155908553c226675644a6363b998b7")

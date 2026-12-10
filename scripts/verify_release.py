@@ -57,6 +57,18 @@ def validate_protocol(splits, development, holdout):
     return fold_counts
 
 
+def verify_assignment_csv(path, splits, development, holdout):
+    fields = ["scan_id", "subject_id", "fold", "cohort"]
+    folds = {scan: str(i) for i, split in enumerate(splits) for scan in split["val"]}
+    expected = {(r["case_id"], r["subject_id"], folds[r["case_id"]], "development") for r in development}
+    expected.update((r["case_id"], r["subject_id"], "", "holdout") for r in holdout)
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = csv.reader(handle)
+        require(next(rows, None) == fields, "Unexpected split table header")
+        actual = list(map(tuple, rows))
+    require(len(actual) == len(expected) and set(actual) == expected, "Split table assignments differ")
+
+
 def verify_protocol(root=ROOT):
     protocol = root / "processed/brats_subject_grouped_protocol_v1"
     development = read_csv(protocol / "development_cases.csv")
@@ -68,6 +80,7 @@ def verify_protocol(root=ROOT):
     plan_splits = json.loads((root / "processed/nnunet_preprocessed" / DATASET / "splits_final.json").read_text(encoding="utf-8-sig"))
     require(splits == plan_splits, "Training splits differ from audited protocol")
     counts = validate_protocol(splits, development, holdout)
+    verify_assignment_csv(protocol / "brats2024_gli_split_assignments.csv", splits, development, holdout)
     require((len(development), len({r['subject_id'] for r in development})) == (1155, 521), "Development count differs")
     require((len(holdout), len({r['subject_id'] for r in holdout})) == (195, 92), "Holdout count differs")
     require(counts == [(223, 103), (247, 107), (243, 105), (225, 105), (217, 101)], "Fold counts differ")

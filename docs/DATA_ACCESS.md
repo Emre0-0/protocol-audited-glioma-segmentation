@@ -1,6 +1,6 @@
 # Data and provenance
 
-Request the BraTS 2024 post-treatment glioma cohort through the dataset provider.
+Request the BraTS 2024 post-treatment glioma cohort through the [BraTS 2024 Adult Glioma Post-Treatment Challenge on Synapse](https://www.synapse.org/Synapse:syn53708249/wiki/627500).
 ADNI and OASIS are relevant only to the retained exploratory pretraining code.
 No MRI, mask, DICOM, per-case clinical measurement, or weight file is included here.
 
@@ -17,8 +17,11 @@ unprocessed MRI or claim it reconstructs the raw acquisition pipeline.
 Original archive availability and preprocessing provenance remain dependencies
 for reproducing the historical experiment.
 
-The fixed partition is published as pseudonymous BraTS case identifiers. All
-time points with the same `BraTS-GLI-xxxxx` subject prefix belong together.
+The [split table](../processed/brats_subject_grouped_protocol_v1/brats2024_gli_split_assignments.csv) is archived in [Zenodo r3](https://doi.org/10.5281/zenodo.25062051). The pseudonymous scan and subject IDs originate from the BraTS 2024 challenge organizers and contributing institutions (Synapse project `syn53708249`); the study authors added the fold and cohort assignments. This table is distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), separate from the software license.
+
+The columns are `scan_id`, `subject_id`, `fold` and `cohort`. For development scans, `fold` gives the single fold in which the scan was held out for evaluation. For the 195 separate holdout scans, `fold` is empty by design. Run `python scripts/verify_release.py` on the current main branch to check every assignment against the released cohort lists and nnU-Net splits.
+
+All time points with the same `BraTS-GLI-xxxxx` subject prefix belong together.
 Per-case label-presence flags and volumes have been removed from the public
 assignment CSVs. For analysis of size subgroups, compute those measurements
 from authorized reference masks using the provided evaluation/analysis code.

@@ -6,6 +6,12 @@ Code accompanying **Protocol-Audited Subject-Disjoint Evaluation Reveals Small-L
 
 This release was checked against the authors' manuscript source on **3 October 2026**. It provides the subject-grouped partition, nnU-Net training configuration, frozen ET-component filtering, official BraTS 2024 evaluation, and subject-cluster statistical analysis. The study concerns evaluation reliability and small-lesion failure modes; it does not introduce a new architecture or establish clinical readiness.
 
+## Archived materials and scan assignments
+
+The [scan assignment CSV](processed/brats_subject_grouped_protocol_v1/brats2024_gli_split_assignments.csv) is the same file distributed in [Zenodo 1.1.0-r3](https://doi.org/10.5281/zenodo.25062051). Each row identifies a BraTS scan, its subject, its held-out fold (0-4 for development scans; blank for the separate holdout), and its cohort. These are this study's partitions, not the official challenge splits.
+
+Use **r3** to cite the assignments and accompanying code subset. Use [Zenodo 1.1.0-r2](https://doi.org/10.5281/zenodo.24870603) for the earlier software and aggregate analyses. The r3 ZIP is not a superset of r2; it does not contain score tables. Both are archives of study materials, not article DOIs. The [v1.1.0 Git tag](https://github.com/Emre0-0/protocol-audited-glioma-segmentation/tree/v1.1.0) remains unchanged.
+
 ## November revision (v1.1.0)
 
 From the repository root, run the following with Python 3.10 or 3.11. Neither command needs scans, model weights, or a GPU.
@@ -85,4 +91,4 @@ Training from authorized input data is supported. Exact reproduction of historic
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) to cite this code release. A journal/DOI will be added after publication; none is asserted for the current manuscript. Project-authored code is provided under the [MIT License](LICENSE). Vendored code keeps its own license and attribution; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dataset permissions and model-weight redistribution are not granted by the code license.
+Use [CITATION.cff](CITATION.cff) to cite the v1.1.0 software release. Project-authored code is provided under the [MIT License](LICENSE). Vendored code retains its own license and attribution; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The split table is licensed separately under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); see [source and attribution](docs/DATA_ACCESS.md). The software license does not grant rights to the MRI data or model weights.
