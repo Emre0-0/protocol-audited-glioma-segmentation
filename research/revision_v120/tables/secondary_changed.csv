@@ -1,0 +1,13 @@
+region,group,changed_scans,changed_subjects,higher,lower
+WT,all,78,50,35,43
+WT,ET absent,16,12,12,4
+TC,all,74,45,32,42
+TC,ET absent,3,3,2,1
+NETC,all,7,5,2,5
+NETC,ET absent,0,0,0,0
+SNFH,all,72,46,35,37
+SNFH,ET absent,13,10,9,4
+ET,all,78,48,35,43
+ET,ET absent,4,3,4,0
+RC,all,0,0,0,0
+RC,ET absent,0,0,0,0

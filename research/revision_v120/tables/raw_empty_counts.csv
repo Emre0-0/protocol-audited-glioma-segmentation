@@ -1,0 +1,7 @@
+region,reference_absent,raw_prediction_empty,raw_nonempty_but_scores_perfect,scored_false_positive
+WT,0,0,0,0
+TC,315,193,56,66
+NETC,678,653,6,19
+SNFH,0,0,0,0
+ET,319,197,45,77
+RC,171,54,19,98

@@ -4,13 +4,24 @@ Code accompanying **Protocol-Audited Subject-Disjoint Evaluation Reveals Small-L
 
 [![Release checks](https://github.com/Emre0-0/protocol-audited-glioma-segmentation/actions/workflows/ci.yml/badge.svg)](https://github.com/Emre0-0/protocol-audited-glioma-segmentation/actions/workflows/ci.yml)
 
-This release was checked against the authors' manuscript source on **3 October 2026**. It provides the subject-grouped partition, nnU-Net training configuration, frozen ET-component filtering, official BraTS 2024 evaluation, and subject-cluster statistical analysis. The study concerns evaluation reliability and small-lesion failure modes; it does not introduce a new architecture or establish clinical readiness.
+This repository provides the subject-grouped partition, nnU-Net training configuration, frozen ET-component filtering, official BraTS 2024 evaluation, and subject-cluster statistical analysis. The study concerns evaluation reliability and small-lesion failure modes; it does not introduce a new architecture or establish clinical readiness.
 
 ## Archived materials and scan assignments
 
 The [scan assignment CSV](processed/brats_subject_grouped_protocol_v1/brats2024_gli_split_assignments.csv) is the same file distributed in [Zenodo 1.1.0-r3](https://doi.org/10.5281/zenodo.25062051). Each row identifies a BraTS scan, its subject, its held-out fold (0-4 for development scans; blank for the separate holdout), and its cohort. These are this study's partitions, not the official challenge splits.
 
 Use **r3** to cite the assignments and accompanying code subset. Use [Zenodo 1.1.0-r2](https://doi.org/10.5281/zenodo.24870603) for the earlier software and aggregate analyses. The r3 ZIP is not a superset of r2; it does not contain score tables. Both are archives of study materials, not article DOIs. The [v1.1.0 Git tag](https://github.com/Emre0-0/protocol-audited-glioma-segmentation/tree/v1.1.0) remains unchanged.
+
+## Paired training controls (v1.2.0)
+
+Run `python scripts/verify_round2.py` to check the new aggregate training contrasts and lesion counts without MRI data. The [experiment and table index](research/revision_v120/README.md) distinguishes the three paired exposure runs from the earlier single-run experiment and the +120-epoch control from the specialist itself. It also documents how to recompute intervals from authorized records. The historical v1.1.0 results have not been replaced.
+
+| Fold-0 development comparison | Endpoint | Estimate (95% patient-cluster interval) |
+|---|---|---|
+| M1: exposed minus clean training; three paired seeds, 40 exposed index patients | Six-region lesion-wise Dice difference | +0.0076 (-0.0161 to +0.0292) |
+| M4: fusion minus baseline continued for 120 epochs; 223 scans, 103 patients | Lesion-wise ET Dice difference | +0.0207 (-0.0012 to +0.0487) |
+
+Both intervals include zero. Neither experiment evaluated the separate holdout. M1 is distinct from the original single-run comparison; M4 compares equal additional epoch budgets, not a change in loss alone.
 
 ## November revision (v1.1.0)
 
@@ -47,7 +58,7 @@ The retrospective holdout comparison is 0.7592 for the fold-0 baseline and 0.762
 Use Python 3.10. The release verifier only needs the standard library:
 
 ```bash
-git clone --branch v1.1.0 https://github.com/Emre0-0/protocol-audited-glioma-segmentation.git
+git clone --branch v1.2.0 https://github.com/Emre0-0/protocol-audited-glioma-segmentation.git
 cd protocol-audited-glioma-segmentation
 python scripts/verify_release.py
 ```
@@ -91,4 +102,4 @@ Training from authorized input data is supported. Exact reproduction of historic
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) to cite the v1.1.0 software release. Project-authored code is provided under the [MIT License](LICENSE). Vendored code retains its own license and attribution; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The split table is licensed separately under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); see [source and attribution](docs/DATA_ACCESS.md). The software license does not grant rights to the MRI data or model weights.
+Use [CITATION.cff](CITATION.cff) to cite this software version. Project-authored code is provided under the [MIT License](LICENSE). Vendored code retains its own license and attribution; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The split table is licensed separately under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); see [source and attribution](docs/DATA_ACCESS.md). The software license does not grant rights to the MRI data or model weights.

@@ -1,0 +1,185 @@
+{
+  "scans": 223,
+  "subjects": 103,
+  "bootstrap_draws": 10000,
+  "seed": 20261205,
+  "arms": {
+    "baseline": {
+      "ET_Dice": 0.7528649265666347,
+      "sensitivity": 0.8642533936651584,
+      "precision": 0.9095238095238095,
+      "F1": 0.8863109048723898
+    },
+    "specialist": {
+      "ET_Dice": 0.7794185027305813,
+      "sensitivity": 0.8099547511312217,
+      "precision": 0.9572192513368984,
+      "F1": 0.8774509803921569
+    },
+    "fusion": {
+      "ET_Dice": 0.7856519810577857,
+      "sensitivity": 0.8371040723981901,
+      "precision": 0.9536082474226805,
+      "F1": 0.891566265060241
+    },
+    "baseline_plus120": {
+      "ET_Dice": 0.7649625274384794,
+      "sensitivity": 0.8597285067873304,
+      "precision": 0.926829268292683,
+      "F1": 0.892018779342723
+    }
+  },
+  "counts": {
+    "baseline": {
+      "TP": 191,
+      "FN": 30,
+      "FP": 19
+    },
+    "specialist": {
+      "TP": 179,
+      "FN": 42,
+      "FP": 8
+    },
+    "fusion": {
+      "TP": 185,
+      "FN": 36,
+      "FP": 9
+    },
+    "baseline_plus120": {
+      "TP": 190,
+      "FN": 31,
+      "FP": 15
+    }
+  },
+  "interpretation": "Exploratory; subject sampling conditional on these trained models, not training variability.",
+  "results": [
+    {
+      "metric": "ET_Dice",
+      "arm": "baseline_plus120",
+      "comparator": "baseline",
+      "estimate": 0.012097600871844638,
+      "lower95": -0.007443121439920188,
+      "upper95": 0.03314213285489024
+    },
+    {
+      "metric": "sensitivity",
+      "arm": "baseline_plus120",
+      "comparator": "baseline",
+      "estimate": -0.004524886877828038,
+      "lower95": -0.015306122448979557,
+      "upper95": 0.0
+    },
+    {
+      "metric": "precision",
+      "arm": "baseline_plus120",
+      "comparator": "baseline",
+      "estimate": 0.01730545876887346,
+      "lower95": -0.001300615015438256,
+      "upper95": 0.039537096350120676
+    },
+    {
+      "metric": "F1",
+      "arm": "baseline_plus120",
+      "comparator": "baseline",
+      "estimate": 0.005707874470333163,
+      "lower95": -0.005314014502119249,
+      "upper95": 0.01752036699569655
+    },
+    {
+      "metric": "ET_Dice",
+      "arm": "specialist",
+      "comparator": "baseline_plus120",
+      "estimate": 0.014455975292101964,
+      "lower95": -0.013086219523437354,
+      "upper95": 0.04861297742450552
+    },
+    {
+      "metric": "sensitivity",
+      "arm": "specialist",
+      "comparator": "baseline_plus120",
+      "estimate": -0.04977375565610864,
+      "lower95": -0.08056872037914686,
+      "upper95": -0.02083333333333337
+    },
+    {
+      "metric": "precision",
+      "arm": "specialist",
+      "comparator": "baseline_plus120",
+      "estimate": 0.030389983044215474,
+      "lower95": 0.004739680445438918,
+      "upper95": 0.06416779173770638
+    },
+    {
+      "metric": "F1",
+      "arm": "specialist",
+      "comparator": "baseline_plus120",
+      "estimate": -0.014567798950566146,
+      "lower95": -0.037139167526099234,
+      "upper95": 0.010602851617897835
+    },
+    {
+      "metric": "ET_Dice",
+      "arm": "fusion",
+      "comparator": "baseline_plus120",
+      "estimate": 0.020689453619306297,
+      "lower95": -0.001200880160453132,
+      "upper95": 0.04868209892781616
+    },
+    {
+      "metric": "sensitivity",
+      "arm": "fusion",
+      "comparator": "baseline_plus120",
+      "estimate": -0.022624434389140302,
+      "lower95": -0.04477611940298498,
+      "upper95": -0.004464285714285698
+    },
+    {
+      "metric": "precision",
+      "arm": "fusion",
+      "comparator": "baseline_plus120",
+      "estimate": 0.026778979129997493,
+      "lower95": 0.004573762427023243,
+      "upper95": 0.05514013303231123
+    },
+    {
+      "metric": "F1",
+      "arm": "fusion",
+      "comparator": "baseline_plus120",
+      "estimate": -0.0004525142824820527,
+      "lower95": -0.017902041196011617,
+      "upper95": 0.018745268238553613
+    },
+    {
+      "metric": "ET_Dice",
+      "arm": "fusion",
+      "comparator": "specialist",
+      "estimate": 0.006233478327204334,
+      "lower95": -0.007437551362439604,
+      "upper95": 0.01887875230683958
+    },
+    {
+      "metric": "sensitivity",
+      "arm": "fusion",
+      "comparator": "specialist",
+      "estimate": 0.02714932126696834,
+      "lower95": 0.008367329149232827,
+      "upper95": 0.04977422504271422
+    },
+    {
+      "metric": "precision",
+      "arm": "fusion",
+      "comparator": "specialist",
+      "estimate": -0.0036110039142179806,
+      "lower95": -0.01593987164371388,
+      "upper95": 0.00255560028262983
+    },
+    {
+      "metric": "F1",
+      "arm": "fusion",
+      "comparator": "specialist",
+      "estimate": 0.014115284668084094,
+      "lower95": 0.0012876460351860415,
+      "upper95": 0.028360548521958715
+    }
+  ]
+}

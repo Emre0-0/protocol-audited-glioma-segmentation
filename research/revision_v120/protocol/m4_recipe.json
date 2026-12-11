@@ -1,0 +1,21 @@
+{
+  "control_sha256": "50e00e4bb8afd87e6288cba7fda56736ef3d2a42bb13a6fd740c4042d363976d",
+  "epochs": 120,
+  "inputs": {
+    "checkpoint": "d75038eb1fe563d04fb19b955bc7b3380eca09abacbd81dfc9c238505cafaa70",
+    "dataset": "6cb7b96d324ea5df19b1db0d6f734dd1f2b418d56d7af014fbea535f554fa252",
+    "losses": "a3e5812859222bba40d7712597fc7a858928806076023a93ed78d07a703af2a3",
+    "plans": "8a5ff20900da81149466ce793a9ac6474ea33644f53784ee197d72851829687e",
+    "split": "6545c6c03469753a0bf6c470e6532cfb5a57a78ab3786b10d45bbc7df57e7eac",
+    "trainer": "4a3db9ba936bfb5cc8404d8fb8fde7f2827377391b0c253dbf0fc5db6e7eb1df"
+  },
+  "runner_sha256": "2f80d30214a047c91e69ae58773b97294e800d516a7c50efcb88c7eaf458625c",
+  "seed": 20261205,
+  "train_scans": 932,
+  "validation_scans": 223,
+  "versions": {
+    "dynamic-network-architectures": "0.4.3",
+    "nnunetv2": "2.7.0",
+    "torch": "2.10.0+cu130"
+  }
+}

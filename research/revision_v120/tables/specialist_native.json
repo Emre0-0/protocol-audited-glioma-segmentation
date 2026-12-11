@@ -1,0 +1,38 @@
+{
+  "metric": "Native nnU-Net per-scan voxel Dice for ET, with jointly empty scans excluded. NOT official lesion-wise Dice.",
+  "folds": [
+    {
+      "fold": 0,
+      "scans": 223,
+      "defined": 168,
+      "native_voxel_ET_Dice": 0.7354565032774308
+    },
+    {
+      "fold": 1,
+      "scans": 247,
+      "defined": 195,
+      "native_voxel_ET_Dice": 0.6856687842147122
+    },
+    {
+      "fold": 2,
+      "scans": 243,
+      "defined": 186,
+      "native_voxel_ET_Dice": 0.6872521292086605
+    },
+    {
+      "fold": 3,
+      "scans": 225,
+      "defined": 157,
+      "native_voxel_ET_Dice": 0.7366720513778443
+    },
+    {
+      "fold": 4,
+      "scans": 217,
+      "defined": 184,
+      "native_voxel_ET_Dice": 0.696972009107412
+    }
+  ],
+  "pooled_scans": 1155,
+  "pooled_defined": 890,
+  "pooled": 0.7067318688172737
+}

@@ -1,0 +1,62 @@
+{
+  "recipe": {
+    "batch_size": "2",
+    "dataloader_train.num_processes": "4",
+    "enable_deep_supervision": "True",
+    "initial_lr": "0.01",
+    "loss": "DeepSupervisionWrapper(\n  (loss): DC_and_CE_loss(\n    (ce): RobustCrossEntropyLoss()\n    (dc): MemoryEfficientSoftDiceLoss()\n  )\n)",
+    "network": "ResidualEncoderUNet",
+    "num_epochs": "250",
+    "num_input_channels": "4",
+    "num_iterations_per_epoch": "250",
+    "num_val_iterations_per_epoch": "50",
+    "optimizer": "SGD (\nParameter Group 0\n    dampening: 0\n    differentiable: False\n    foreach: None\n    fused: None\n    initial_lr: 0.01\n    lr: 0.01\n    maximize: False\n    momentum: 0.99\n    nesterov: True\n    weight_decay: 3e-05\n)",
+    "oversample_foreground_percent": "0.33",
+    "probabilistic_oversampling": "False",
+    "weight_decay": "3e-05"
+  },
+  "models": [
+    {
+      "seed": 20261205,
+      "arm": "clean",
+      "initial_sha256": "d62da5b18e8ff8197c273725f494e85910357e065681f0fcc8ba209530d2c62b",
+      "epoch": 250,
+      "final_sha256": "ff347ddb003d607b951ab9cd1f3cdf81f40e2a7939611147644a4a4e57970b6e"
+    },
+    {
+      "seed": 20261205,
+      "arm": "exposed",
+      "initial_sha256": "d62da5b18e8ff8197c273725f494e85910357e065681f0fcc8ba209530d2c62b",
+      "epoch": 250,
+      "final_sha256": "83da029f6640d9784e0f38cb5332888c288700b63867e3074f161e051f1194b7"
+    },
+    {
+      "seed": 20261206,
+      "arm": "clean",
+      "initial_sha256": "cab23658c89b1303affdef8f939d0b9c7a91ee8e7e7aa146ecdf1ef1441b429c",
+      "epoch": 250,
+      "final_sha256": "fab4792cb83a13e0ae00aad56626a38488c198e0595e4ccbf146c1ad80612ce6"
+    },
+    {
+      "seed": 20261206,
+      "arm": "exposed",
+      "initial_sha256": "cab23658c89b1303affdef8f939d0b9c7a91ee8e7e7aa146ecdf1ef1441b429c",
+      "epoch": 250,
+      "final_sha256": "3563aa07cfbcf9c4c6d64e7e1e828651e1fa1d45ccc0c1bd4cf8c172d59f2b6e"
+    },
+    {
+      "seed": 20261207,
+      "arm": "clean",
+      "initial_sha256": "b525464eda751b85edbee201b4f523caa0dcc898c3e0550c2be1400d1348f265",
+      "epoch": 250,
+      "final_sha256": "ea0fe6e33eb620f8bafac17661d292b2728ac7a99324528ea19e1f942301ec40"
+    },
+    {
+      "seed": 20261207,
+      "arm": "exposed",
+      "initial_sha256": "b525464eda751b85edbee201b4f523caa0dcc898c3e0550c2be1400d1348f265",
+      "epoch": 250,
+      "final_sha256": "a439e5abdfb7f7209351a044a020c86e5e18968305da7188a90895e0b9955bac"
+    }
+  ]
+}

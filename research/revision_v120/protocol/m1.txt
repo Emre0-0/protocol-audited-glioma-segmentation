@@ -1,0 +1,40 @@
+M1: three paired training seeds on the archived fold-0 exposure design
+
+Timing: recorded after initialization of the first clean training, before its
+first epoch finished and before any fixed-epoch scores from these runs.
+This is an internal, retrospective experiment, not external preregistration.
+
+Fit both arms at each seed: 20261205, 20261206, 20261207. Exposed-minus-clean
+is the sign convention. Compare initialized parameter hashes within pairs.
+There are six new models, not six independent patients or six independent
+seed contrasts. Do not add the old, unpaired experiment as a fourth seed.
+Neither the original journal scores nor interim validation Dice can stop
+an arm for efficacy or determine the checkpoint.
+
+Use the final epoch 250, identical archived architecture/loss/augmentation,
+batch size 2, 250 updates and 50 monitor iterations per epoch. Evaluate
+identical 183 development scans in both arms. Do not open the 195 secondary
+cases. Fit on 932 scans/418 subjects in each arm with the same 40 swaps in
+all pairs; donor substitution changes train composition. Fixed fold and single
+exposure design limit generalization. Log interruptions and checkpoint moves.
+
+Primary: per seed, calculate the mean of the six official regional lesion-wise
+Dice differences within each of the 40 predefined exposed index scans,
+then average over patients. Display all three estimates, their arithmetic mean,
+sample SD and a paired-seed t interval (df=2; conditional on this cohort and
+the model of seed variability). With three pairs that interval is fragile.
+Secondary: 39 unexposed longitudinal index patients; exposed minus unexposed
+contrast; scan-weighted mean among the 183; regional results descriptive.
+Patient-sampling intervals must keep both arms and all seeds paired on each
+resampled patient; resample patients rather than individual follow-ups.
+Distinguish patient-conditional and seed-conditional uncertainty explicitly.
+
+For sensitivity to training variability, report the absolute difference needed
+for 80% power for a two-sided paired t test at alpha=.05, df=2, using the
+observed between-pair SD and noncentral t distribution. Label it a plug-in
+design sensitivity conditional on this cohort, not a prospective powered design,
+not observed power and not proof of equivalence. Do not report a zero detection
+limit if the observed SD is zero or cannot be estimated.
+
+Report differences in Dice units. No causal attribution of the historical
+0.0521 gap to leakage and no clinical decisions from these runs.
